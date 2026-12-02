@@ -40,7 +40,7 @@ It is a work-in-progress, so please let us know if you have any comments or sugg
 #> ---------------------------------------------------------
 #> |stateID       |character|    499|          0|         0|
 #> |StateName     |character|    499|          0|         0|
-#> |Begin         |mdate    |    282|        217|     43.49|
+#> |Begin         |mdate    |    499|          0|         0|
 #> |End           |mdate    |    499|          0|         0|
 #> |StateNameAlt  |character|    210|        289|     57.92|
 #> |Latitude      |numeric  |    343|        156|     31.26|
