@@ -20,11 +20,10 @@ jobs:
 
     env:
       R_REMOTES_NO_ERRORS_FROM_WARNINGS: true
-      RSPM: ${{ matrix.config.rspm }}
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - uses: r-lib/actions/setup-r@v2
         with:
@@ -55,7 +54,7 @@ jobs:
         shell: Rscript {0}
 
       - name: Save binary artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.config.asset_name }}
           path: build/
@@ -74,28 +73,33 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout one
-        uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v7
         with:
           fetch-depth: '0'
-      - name: Bump version and push tag
-        id: newtag
-        uses: anothrNick/github-tag-action@1.39.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          WITH_V: true
-          DEFAULT_BUMP: patch
-          RELEASE_BRANCHES: main
-      - name: Checkout two
-        uses: actions/checkout@v4
 
       - name: Extract version
         run: |
           echo "PACKAGE_VERSION=$(grep '^Version' DESCRIPTION | sed 's/.*: *//')" >> $GITHUB_ENV
           echo "PACKAGE_NAME=$(grep '^Package' DESCRIPTION | sed 's/.*: *//')" >> $GITHUB_ENV
 
+      - name: Tag the DESCRIPTION version
+        id: newtag
+        shell: bash
+        run: |
+          # The tag is the Version in DESCRIPTION, so a minor or major
+          # release is tagged as such rather than as the next patch.
+          tag="v${{ env.PACKAGE_VERSION }}"
+          if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
+            echo "::error::Tag $tag already exists. Raise the Version in DESCRIPTION before merging into main."
+            exit 1
+          fi
+          git tag "$tag" "$GITHUB_SHA"
+          git push origin "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
       - name: Download binaries
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
 
       - name: Rename binaries release
         shell: bash
@@ -105,22 +109,36 @@ jobs:
           cp ./linuxOS/${{ env.PACKAGE_NAME }}_${{ env.PACKAGE_VERSION }}*.tar.gz .
           cp ./winOS/${{ env.PACKAGE_NAME }}_${{ env.PACKAGE_VERSION }}*.zip .
           echo "Renamed files"
-          ls manystates_*
+          ls ${{ env.PACKAGE_NAME }}_*
        
+      - name: Extract release notes from NEWS.md
+        shell: bash
+        run: |
+          # Take the NEWS.md section for this version, else the topmost section.
+          awk -v ver="${{ env.PACKAGE_NAME }} ${{ env.PACKAGE_VERSION }}" '
+            /^# / { if (found) exit; if (substr($0, 3) == ver) { found = 1; next } }
+            found { print }
+          ' NEWS.md > RELEASE_NOTES.md
+          if [ ! -s RELEASE_NOTES.md ]; then
+            awk 'NR > 1 && /^# / { exit } NR > 1 { print }' NEWS.md > RELEASE_NOTES.md
+          fi
+          cat RELEASE_NOTES.md
+
       - name: Create Release and Upload Assets
         id: create_release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.newtag.outputs.tag }}
           name: Release ${{ steps.newtag.outputs.tag }}
+          body_path: RELEASE_NOTES.md
           draft: false
           prerelease: false
           fail_on_unmatched_files: true
           # Specify the assets you want to upload
           files: |
-            manystates_*.tgz
-            manystates_*.tar.gz
-            manystates_*.zip
+            ${{ env.PACKAGE_NAME }}_*.tgz
+            ${{ env.PACKAGE_NAME }}_*.tar.gz
+            ${{ env.PACKAGE_NAME }}_*.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} 
 
@@ -132,11 +150,11 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - uses: r-lib/actions/setup-r@v2
 
-      - uses: r-lib/actions/setup-pandoc@v1
+      - uses: r-lib/actions/setup-pandoc@v2
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
@@ -145,7 +163,7 @@ jobs:
             any::rcmdcheck
             any::pkgdown
             any::rsconnect
-          needs: check
+          needs: website
 
       - name: Install package
         run: R CMD INSTALL .

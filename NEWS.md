@@ -1,3 +1,14 @@
+# manystates 1.1.0
+
+## Package
+
+- Updated `prchecks.yml` and `pushrelease.yml` to the `{manydata}` workflows
+  - PRs into `main` also run lintr, spelling, revdep, and metadata checks
+  - Releases are tagged with the `DESCRIPTION` version, with notes from NEWS
+- Removed `prcommands.yml`, as a comment trigger can run with a write token
+- Updated CONTRIBUTING with the rules specific to `{manystates}`
+- Renamed the dataset test files to `test-states_<dataset>.R`
+
 # manystates 1.0.3
 
 ## Package
