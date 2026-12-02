@@ -23,6 +23,14 @@
   - `Latitude` and `Longitude` in `states$ISD` are decimal degrees, not text
   - `cowNR` is integer in `states$ISD` (was double) and `states$GW` (was text)
 - Renamed `states$ISD$Region` to `ISD_Region`, as it holds a numeric ISD code
+- Fixed `states$GGO` capital coordinates in 44 rows of 35 states
+  - 24 pointed at a place of the same name elsewhere, e.g. Monaco at Munich
+  - 20 pointed at a country centre, e.g. the Dominican Republic
+- Fixed `states$GGO` capital names
+  - St. Vincent and the Grenadines is Kingstown, not Saint-Pierre
+  - Kosovo is Pristina, not Kosovo
+  - Texas (1836) is Columbia, not Colombia
+  - Zululand (1829) is uMgungundlovu, with emaKhosini as `CapitalAlt`
 
 # manystates 1.0.3
 
