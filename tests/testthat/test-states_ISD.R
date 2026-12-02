@@ -17,6 +17,11 @@ test_that("missing observations are reported correctly", {
 #   expect_false(any(lubridate::is.POSIXlt(states[["ISD"]])))
 # })
 
+# Every state has a beginning date
+test_that("no Begin date is missing", {
+  expect_false(anyNA(states[["ISD"]]$Begin))
+})
+
 # Contains the required variables
 test_that("object has the correct variables", {
   pointblank::expect_col_exists(states[["ISD"]],

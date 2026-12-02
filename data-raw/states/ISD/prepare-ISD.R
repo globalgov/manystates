@@ -50,18 +50,22 @@ ISD <- tibble::as_tibble(ISD) |>
                 Longitude = dms_to_decimal(Longitude)) |>
   dplyr::mutate(stateID = code_states(StateName)) |>
   # standardizing Begin and End dates
+  # Begin is the extended start date (EStart) where there is one, else Start.
+  # Its ambiguity flag is the flag of the date that is used. A missing flag
+  # is not ambiguous: `%in% 1` gives FALSE for NA, where `== 1` gives NA.
+  dplyr::mutate(Begin_Am = dplyr::if_else(!is.na(EStart), EStart_Am, Start_Am) %in% 1) |>
   manydata::transmutate(Begin = messydates::as_messydate(dplyr::coalesce(as.character(EStart),
                                                                          as.character(Start)))) |>
   # Ambiguous dates (`*_Am == 1`) are tagged as uncertain for the whole date,
   # e.g. "1815?", and the last date of the data is left open, "2016-12-31..".
   # `ifelse()` works on character vectors here, since it drops the mdate class.
   dplyr::mutate(Begin = messydates::as_messydate(
-                  ifelse(EStart_Am == 1 | Start_Am == 1,
+                  ifelse(Begin_Am,
                          as.character(messydates::tag_uncertain(Begin, component = "date")),
                          as.character(Begin))),
                 End = messydates::as_messydate(End),
                 End = messydates::as_messydate(
-                  ifelse(End_Am == 1,
+                  ifelse(End_Am %in% 1,
                          as.character(messydates::tag_uncertain(End, component = "date")),
                          as.character(End))),
                 StateName = stringi::stri_replace_all_regex(StateName, "/", ", "),
@@ -72,7 +76,7 @@ ISD <- tibble::as_tibble(ISD) |>
   # Dropping unnecessary columns
   dplyr::relocate(stateID, StateName, Begin, End, StateNameAlt,
                   Latitude, Longitude, StartType, EndType, cowID, cowNR) |>
-  dplyr::select(-dplyr::matches("Destination")) |>
+  dplyr::select(-dplyr::matches("Destination"), -Begin_Am) |>
   # Arrange observations
   dplyr::arrange(Begin, stateID)
 

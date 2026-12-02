@@ -28,6 +28,9 @@
   - `Latitude` and `Longitude` in `states$ISD` are decimal degrees, not text
   - `cowNR` is integer in `states$ISD` (was double) and `states$GW` (was text)
 - Renamed `states$ISD$Region` to `ISD_Region`, as it holds a numeric ISD code
+- Fixed the 217 `states$ISD` rows that had no `Begin` date
+  - The ISD script lost `Begin` where `EStart_Am` was missing
+  - `Begin` is uncertain only where the date that it uses is ambiguous
 - Fixed `states$GGO` capital coordinates in 44 rows of 35 states
   - 24 pointed at a place of the same name elsewhere, e.g. Monaco at Munich
   - 20 pointed at a country centre, e.g. the Dominican Republic
