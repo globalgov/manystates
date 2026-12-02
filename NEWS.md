@@ -39,6 +39,14 @@
   - Kosovo is Pristina, not Kosovo
   - Texas (1836) is Columbia, not Colombia
   - Zululand (1829) is uMgungundlovu, with emaKhosini as `CapitalAlt`
+- Fixed the Benin Empire and Dahomey in `states$ISD`, which were coded `BEN`
+  - The Benin Empire is `BNE` and begins `~1180..1201`, not `?1473`
+  - Dahomey is `DAH`, and is renamed the Kingdom of Dahomey
+
+## Functions
+
+- Fixed `code_states()` to code the Benin Empire as `BNE` and Dahomey as `DAH`
+  - "Dahomey" alone is still `BEN`, the name of Benin from 1960 to 1975
 
 # manystates 1.0.3
 

@@ -48,6 +48,11 @@ ISD <- tibble::as_tibble(ISD) |>
   # to match states$GGO.
   dplyr::mutate(Latitude = dms_to_decimal(Latitude),
                 Longitude = dms_to_decimal(Longitude)) |>
+  # ISD's "Dahomey" is the Fon kingdom (1715-1894), coded DAH. The name
+  # "Dahomey" alone codes as BEN, since the Republic of Benin had that name
+  # from 1960 to 1975.
+  dplyr::mutate(StateName = dplyr::if_else(StateName == "Dahomey",
+                                           "Kingdom of Dahomey", StateName)) |>
   dplyr::mutate(stateID = code_states(StateName)) |>
   # standardizing Begin and End dates
   # Begin is the extended start date (EStart) where there is one, else Start.
@@ -73,6 +78,13 @@ ISD <- tibble::as_tibble(ISD) |>
                   ifelse(as.character(End) == "2016-12-31",
                          as.character(messydates::tag_after(End)),
                          as.character(End)))) |>
+  # The Benin Empire begins with the first Oba, Eweka I, about 1180 to 1201.
+  # ISD gives "?1473", the last year of Oba Ewuare in the usual king list.
+  # Oral tradition dates Eweka I to about 1180, the king lists to about 1200,
+  # and Britannica dates the kingdom from about 1201. So Begin is the
+  # approximate range "~1180..1201".
+  dplyr::mutate(Begin = messydates::as_messydate(
+                  ifelse(stateID == "BNE", "~1180..1201", as.character(Begin)))) |>
   # Dropping unnecessary columns
   dplyr::relocate(stateID, StateName, Begin, End, StateNameAlt,
                   Latitude, Longitude, StartType, EndType, cowID, cowNR) |>
