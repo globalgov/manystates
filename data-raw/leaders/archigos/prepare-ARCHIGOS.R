@@ -10,15 +10,15 @@ ARCHIGOS <- read.delim2("data-raw/leaders/archigos/arch_annual.txt")
 # In this stage you will want to correct the variable names and
 # formats of the 'ARCHIGOS' object until the object created
 # below (in stage three) passes all the tests.
-ARCHIGOS <- as_tibble(ARCHIGOS) %>%
-  dplyr::mutate(across(where(is.character), ~dplyr::na_if(., "."))) %>%
-  dplyr::mutate(across(where(is.character), ~dplyr::na_if(., "NA"))) %>%
+ARCHIGOS <- as_tibble(ARCHIGOS) |>
+  dplyr::mutate(across(where(is.character), ~dplyr::na_if(., "."))) |>
+  dplyr::mutate(across(where(is.character), ~dplyr::na_if(., "NA"))) |>
   dplyr::mutate(across(where(is.character),
-                ~dplyr::na_if(., "(p_year)"))) %>%
+                ~dplyr::na_if(., "(p_year)"))) |>
   dplyr::mutate(across(where(is.character),
-                ~dplyr::na_if(., "(n_year)"))) %>%
+                ~dplyr::na_if(., "(n_year)"))) |>
   dplyr::mutate(across(where(is.character),
-                ~dplyr::na_if(., "Missing: No Information Found"))) %>%
+                ~dplyr::na_if(., "Missing: No Information Found"))) |>
   manydata::transmutate(archigosID = obsid,
                      leaderID = leadid,
                      Beg = messydates::as_messydate(startdate),
@@ -27,22 +27,22 @@ ARCHIGOS <- as_tibble(ARCHIGOS) %>%
                      DeathDate = messydates::as_messydate(deathdate),
                      YearBorn = messydates::as_messydate(as.character(yrborn)),
                      YearDied = messydates::as_messydate(as.character(yrdied)),
-                     Female = ifelse(gender == "F", 1, 0)) %>%
+                     Female = ifelse(gender == "F", 1, 0)) |>
   # NB: Max family ties is 3 at the moment
   tidyr::separate(fties, into = c(paste0("Fties", LETTERS[1:3])),
-                  ";", remove = TRUE) %>%
+                  ";", remove = TRUE) |>
   tidyr::separate(FtiesA, into = c("FtiesNameA", "FtiesCodeA"),
-                  "%", remove = TRUE) %>%
+                  "%", remove = TRUE) |>
   tidyr::separate(FtiesB, into = c("FtiesNameB", "FtiesCodeB"),
-                  "%", remove = TRUE) %>%
+                  "%", remove = TRUE) |>
   tidyr::separate(FtiesC, into = c("FtiesNameC", "FtiesCodeC"),
-                  "%", remove = TRUE) %>%
+                  "%", remove = TRUE) |>
   dplyr::mutate(
     leader = stringi::stri_trans_general(leader, "latin-ascii"),
     FtiesNameA = stringi::stri_trans_general(FtiesNameA, "latin-ascii"),
     FtiesNameB = stringi::stri_trans_general(FtiesNameB, "latin-ascii"),
     FtiesNameC = stringi::stri_trans_general(FtiesNameC, "latin-ascii"),
-  ) %>%
+  ) |>
   dplyr::mutate(StateName =
                   countrycode::countrycode(ccode,
                                           origin = "cown",
@@ -54,7 +54,7 @@ ARCHIGOS <- as_tibble(ARCHIGOS) %>%
                                               "564" = "Orange Free State",
                                               "711" = "Tibet",
                                               "730" = "Korea",
-                                              "815" = "Vietnam"))) %>%
+                                              "815" = "Vietnam"))) |>
   dplyr::mutate(cowID =
                   countrycode::countrycode(ccode,
                                            origin = "cown",
@@ -77,7 +77,7 @@ ARCHIGOS <- as_tibble(ARCHIGOS) %>%
 # 730; Refers to Korea prior to the Korean War
 # 815; Refers to imperial Vietnam prior to the French colonization
 # Ordering variables for output:
-ARCHIGOS <- ARCHIGOS %>%
+ARCHIGOS <- ARCHIGOS |>
     dplyr::select(archigosID, leaderID, cowID, idacr, StateName, leader, Beg,
                   End, BornDate, DeathDate, YearBorn, YearDied, Female, entry,
                   exit, exitcode, prevtimesinoffice, posttenurefate,

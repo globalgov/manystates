@@ -69,10 +69,10 @@ FreedomHouseStatus.1$CL_1972[161] <- 3
 FreedomHouseStatus.1$Status_1972[161] <- "F"
 
 # Combine countries and territories into one dataframe and add identifier dummy
-FreedomHouseStatus <- rbind(FreedomHouseStatus.1, FreedomHouseStatus.2) %>%
+FreedomHouseStatus <- rbind(FreedomHouseStatus.1, FreedomHouseStatus.2) |>
   dplyr::mutate(
     Country = manypkgs::standardise_titles(Country),
-    stateID = manypkgs::code_states(Country, abbrev = TRUE)) %>%
+    stateID = manypkgs::code_states(Country, abbrev = TRUE)) |>
   dplyr::rename(StateName = Country)
 FreedomHouseStatus$Territory <- c(
   rep(0, nrow(FreedomHouseStatus.1)),
@@ -82,15 +82,15 @@ FreedomHouseStatus$Territory <- c(
 FreedomHouseStatus <- tidyr::pivot_longer(FreedomHouseStatus,
                                      cols = dplyr::matches("[12][0-9]{3}"),
                                      values_transform =
-                                       list(value = as.character)) %>%
-  tidyr::separate(name, into = c("name", "Year"), sep = "_") %>%
+                                       list(value = as.character)) |>
+  tidyr::separate(name, into = c("name", "Year"), sep = "_") |>
   dplyr::mutate(Year = messydates::as_messydate(Year),
-                ID = paste0(stateID, "-", as.character(Year))) %>%
+                ID = paste0(stateID, "-", as.character(Year))) |>
   tidyr::pivot_wider(names_from = name,
-                     values_from = value) %>%
-  dplyr::rename(`PR rating` = PR, `CL rating` = CL) %>%
+                     values_from = value) |>
+  dplyr::rename(`PR rating` = PR, `CL rating` = CL) |>
   dplyr::mutate(`PR rating` = as.double(`PR rating`),
-                `CL rating` = as.double(`CL rating`)) %>%
+                `CL rating` = as.double(`CL rating`)) |>
   dplyr::relocate(ID, stateID, Year, StateName, `PR rating`, `CL rating`, Status)
 
 # Stage three: Connecting data

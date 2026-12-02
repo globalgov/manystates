@@ -17,20 +17,20 @@ COW_CONT <- readr::read_csv("data-raw/contiguity/COW_CONT/contdir.csv")
 # and standardising your data such as `standardise_titles()`
 # and `standardise_texts()`.
 # Please see the vignettes or website for more details.
-COW_CONT <- as_tibble(COW_CONT) %>%
+COW_CONT <- as_tibble(COW_CONT) |>
   dplyr::rename(dyadID = dyad, cowNR1 = statelno, cowNR2 = statehno,
-                ContiguityType = conttype) %>%
+                ContiguityType = conttype) |>
   manydata::transmutate(Begin = messydates::as_messydate(as.character(begin),
                                                          resequence = "ym"),
                         End = messydates::as_messydate(as.character(end),
                                                        resequence = "ym"),
                         cowID1 = manypkgs::standardize_titles(statelab),
-                        cowID2 = manypkgs::standardize_titles(statehab)) %>%
+                        cowID2 = manypkgs::standardize_titles(statehab)) |>
   # Add StateName var to facilitate consolidation with other datasets
   dplyr::mutate(StateName1 = countrycode::countrycode(cowID1, origin = "cowc",
                                                       destination = "country.name"),
                 StateName2 = countrycode::countrycode(cowID2, origin = "cowc",
-                                                      destination = "country.name")) %>%
+                                                      destination = "country.name")) |>
   # manually correct names
   dplyr::mutate(StateName1 = ifelse(cowID1 == "KOR", "Republic of Korea", StateName1),
                 StateName1 = ifelse(cowID1 == "GFR", "Germany", StateName1),
@@ -45,7 +45,7 @@ COW_CONT <- as_tibble(COW_CONT) %>%
                                     "Democratic Republic of the Congo",
                                     StateName2),
                 StateName2 = ifelse(StateName2 == "Congo - Brazzaville",
-                                    "Congo", StateName2)) %>%
+                                    "Congo", StateName2)) |>
   # Add standardised stateID var to facilitate consolidation with other datasets
   dplyr::mutate(StateName1 = manypkgs::code_states(StateName1, activity = FALSE,
                                                    replace = "names"),
@@ -54,10 +54,10 @@ COW_CONT <- as_tibble(COW_CONT) %>%
                 StateName2 = manypkgs::code_states(StateName2, activity = FALSE,
                                                    replace = "names"),
                 stateID2 = manypkgs::code_states(StateName2, activity = FALSE,
-                                                 replace = "ID")) %>%
-  dplyr::select(-c(notes, version)) %>%
+                                                 replace = "ID")) |>
+  dplyr::select(-c(notes, version)) |>
   dplyr::relocate(dyadID, ContiguityType, Begin, End, cowNR1, cowID1, cowNR2,
-                  cowID2, stateID1, StateName1, stateID2, StateName2) %>%
+                  cowID2, stateID1, StateName1, stateID2, StateName2) |>
   dplyr::arrange(Begin)
 
 # Stage three: Connecting data

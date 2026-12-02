@@ -9,38 +9,38 @@ source("data-raw/Stat_Actor/isd_actor.R")
 source("data-raw/Stat_Actor/sys_actor.R")
 
 # Get Beth Simmons' ratification data ####
-rat_actor <- read.csv("data-raw/Stat_Actor/BSrat.csv", stringsAsFactors = F) %>%
+rat_actor <- read.csv("data-raw/Stat_Actor/BSrat.csv", stringsAsFactors = F) |>
   mutate(Rat = recode(Rat, "1.5"=2, "2"=3, "2.5"=4, "3"=4, "4"=5))
 # '2.5' issue with Colombian Congress, which must ratify with a supermajority
-temp <- read.csv("data-raw/Stat_Actor/extra_ratifs.csv", stringsAsFactors = F) %>%
-  mutate(Rat = recode(Rat, "1.5"=2, "2"=3, "3"=4, "4"=5)) %>%
-  rename(Constn = Constitutional.Description) %>% select(-c(X, Label))
+temp <- read.csv("data-raw/Stat_Actor/extra_ratifs.csv", stringsAsFactors = F) |>
+  mutate(Rat = recode(Rat, "1.5"=2, "2"=3, "3"=4, "4"=5)) |>
+  rename(Constn = Constitutional.Description) |> select(-c(X, Label))
 rat_actor <- full_join(rat_actor, temp)
 
 # Merge ####
-stat_actor <- full_join(sys_actor, isd_actor, by = c("StatID", "Beg", "End")) %>%
+stat_actor <- full_join(sys_actor, isd_actor, by = c("StatID", "Beg", "End")) |>
   transmutate(
     Label = coalesce(Label.x, Label.y),
     CowID = coalesce(CowID.x, CowID.y)
-  )  %>%
+  )  |>
   select(StatID, CowID, Label, Beg, End,
-                Capital, everything()) %>%
+                Capital, everything()) |>
   arrange(StatID, Beg)
-stat_actor <- full_join(stat_actor, rat_actor, "StatID") %>%
+stat_actor <- full_join(stat_actor, rat_actor, "StatID") |>
   filter(!is.na(Beg))
 stat_actor <- repaint(stat_actor, "StatID",
                       c("Capital","Micro","New", "Area", "Region"))
 stat_actor <- subset(stat_actor, !(StatID=="CZE" &
                                      Beg == "1945-05-10" & End == "9999-12-31"))
 
-stat_actor <- stat_actor %>% group_by(Group = overlaps(stat_actor, Id="StatID")) %>%
-  summarise_all(funs(na_if(paste(sort(unique(na.omit(.))), collapse = "_"), ""))) %>%
-  select(-c(Group)) %>%
+stat_actor <- stat_actor |> group_by(Group = overlaps(stat_actor, Id="StatID")) |>
+  summarise_all(funs(na_if(paste(sort(unique(na.omit(.))), collapse = "_"), ""))) |>
+  select(-c(Group)) |>
   mutate(Beg = gsub("_1816-01-01","",Beg),
          Beg = gsub("1816-01-01_","",Beg),
          End = coalesce(End, "9999-12-31"),
          Micro = as.logical(Micro),
-         Rat = as.numeric(Rat)) %>%
+         Rat = as.numeric(Rat)) |>
   arrange(StatID, Beg)
 stat_actor[stat_actor$Capital=="Sanaa","Capital"] <- "Sana'a"
 
@@ -52,10 +52,10 @@ stat_actor[stat_actor$Capital=="Sanaa","Capital"] <- "Sana'a"
 # stat_actor$Lat <- as.numeric(stat_actor$Lat)
 # stat_actor$Lon <- as.numeric(stat_actor$Lon)
 temp <- read_csv("data-raw/Stat_Actor/statlatlons.csv")
-stat_actor <- full_join(stat_actor, temp, by = c("StatID", "Capital")) %>% distinct()
+stat_actor <- full_join(stat_actor, temp, by = c("StatID", "Capital")) |> distinct()
 
 # Export ####
-stat_actor <- as.data.frame(stat_actor) %>% arrange(Beg) %>% as_tibble()
+stat_actor <- as.data.frame(stat_actor) |> arrange(Beg) |> as_tibble()
 # View(stat_actor)
 usethis::use_data(stat_actor, overwrite = T)
 

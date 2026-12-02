@@ -19,16 +19,16 @@ Polity5 <- readxl::read_excel("data-raw/regimes/Polity5/p5v2018.xls")
 # In this stage you will want to correct the variable names and
 # formats of the 'Polity5' object until the object created
 # below (in stage three) passes all the tests.
-Polity5 <- tibble::as_tibble(Polity5) %>%
-  dplyr::mutate(stateID = manypkgs::code_states(country, abbrev = TRUE)) %>%
+Polity5 <- tibble::as_tibble(Polity5) |>
+  dplyr::mutate(stateID = manypkgs::code_states(country, abbrev = TRUE)) |>
   manydata::transmutate(
               Beg = messydates::make_messydate(byear, bmonth, bday),
               End = messydates::make_messydate(eyear, emonth, eday),
               Year = messydates::as_messydate(as.character(year)),
-              StateName = manypkgs::standardise_titles(country)) %>%
-  dplyr::mutate(ID = paste0(cowID, "-", Year)) %>%
-  dplyr::arrange(stateID, Year) %>%
-  dplyr::select(-scode) %>%
+              StateName = manypkgs::standardise_titles(country)) |>
+  dplyr::mutate(ID = paste0(cowID, "-", Year)) |>
+  dplyr::arrange(stateID, Year) |>
+  dplyr::select(-scode) |>
   dplyr::relocate(ID, stateID, Year, StateName)
 
 # manydata includes several functions that should help cleaning
@@ -37,24 +37,24 @@ Polity5 <- tibble::as_tibble(Polity5) %>%
 
 # Dealing with special codes in autoc, democ, polity and polity2 variables.
 # Adds a dummy variable for polity interruptions, interregnum and transitions.
-Polity5 <- Polity5 %>%
+Polity5 <- Polity5 |>
   # Create a new variable to hold special cases
   dplyr::mutate(speccat = ifelse(democ == -66, -66,
                           ifelse(democ == -77, -77,
-                          ifelse(democ == -88, -88, NA)))) %>%
+                          ifelse(democ == -88, -88, NA)))) |>
   # Set special cases to NA in original variables
   dplyr::mutate(dplyr::across(c(democ, autoc, polity, polity2, xrreg,
                                 xrcomp, xropen, xconst, parreg, parcomp,
                                 exconst),
-                              ~dplyr::na_if(., -66))) %>%
+                              ~dplyr::na_if(., -66))) |>
   dplyr::mutate(dplyr::across(c(democ, autoc, polity, polity2, xrreg,
                                 xrcomp, xropen, xconst, parreg, parcomp,
                                 exconst),
-                              ~dplyr::na_if(., -77))) %>%
+                              ~dplyr::na_if(., -77))) |>
   dplyr::mutate(dplyr::across(c(democ, autoc, polity, polity2, xrreg,
                                 xrcomp, xropen, xconst, parreg, parcomp,
                                 exconst),
-                              ~dplyr::na_if(., -88))) %>%
+                              ~dplyr::na_if(., -88))) |>
   # Set messydates column NA-NA-NA to NA
   dplyr::mutate(dplyr::across(c(Beg, End),
                               ~dplyr::na_if(., "NA-NA-NA")))

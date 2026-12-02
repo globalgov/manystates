@@ -10,13 +10,13 @@ COW <- readr::read_csv("data-raw/states/COW/states2016.csv")
 # In this stage you will want to correct the variable names and
 # formats of the 'COW' object until the object created
 # below (in stage three) passes all the tests.
-COW <- tibble::as_tibble(COW) %>%
+COW <- tibble::as_tibble(COW) |>
   manydata::transmutate(cowID = stateabb,
                         Begin = messydates::make_messydate(styear, stmonth, stday),
                         End = messydates::make_messydate(endyear, endmonth, endday),
                         StateName = manypkgs::standardise_titles(statenme),
-                        cowNR = manypkgs::standardise_titles(as.character(ccode))) %>%
-  dplyr::select(cowID, Begin, End, cowNR, StateName) %>%
+                        cowNR = manypkgs::standardise_titles(as.character(ccode))) |>
+  dplyr::select(cowID, Begin, End, cowNR, StateName) |>
   dplyr::arrange(Begin, cowID)
 
 # We know that COW data for "old" states is set to 1816-01-01 by default.
@@ -24,7 +24,7 @@ COW <- tibble::as_tibble(COW) %>%
 # on 1st January 1816, but they may have been established (much) earlier.
 # Let's signal to this uncertainty using the `{messydates}` package,
 # which is designed to deal with date uncertainty
-COW <- COW %>% dplyr::mutate(Begin = messydates::as_messydate(ifelse(Begin <= "1816-01-01",
+COW <- COW |> dplyr::mutate(Begin = messydates::as_messydate(ifelse(Begin <= "1816-01-01",
                                                                      messydates::on_or_before(Begin),
                                                                      Begin)),
                              End = messydates::as_messydate(ifelse(End >= "2016-12-31",
@@ -32,7 +32,7 @@ COW <- COW %>% dplyr::mutate(Begin = messydates::as_messydate(ifelse(Begin <= "1
                                                                    End)))
 
 # ensure all NAs are coded correctly
-COW <- COW %>%
+COW <- COW |>
   dplyr::mutate(across(everything(),
                        ~stringr::str_replace_all(.,
                                                  "^NA$", NA_character_)),
@@ -40,7 +40,7 @@ COW <- COW %>%
                 End = messydates::as_messydate(End))
 
 # Add stateID
-COW <- COW %>%
+COW <- COW |>
   dplyr::mutate(stateID = manypkgs::code_states(StateName, activity = F,
                                                 replace = "ID"),
                 stateID = ifelse(is.na(stateID), cowID, stateID))
