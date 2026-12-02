@@ -2,7 +2,7 @@
 
 # This is a template for importing, cleaning, and exporting data
 # ready for many packages universe.
-# The FreedomHouseStatus dataset contains only the statuses of countries and 
+# The FreedomHouseStatus dataset contains only the statuses of countries and
 # territories as determined by Freedom House in the 1973-2021 edition.
 # These statuses are based on a range of scores by Freedom House.
 # For the full scores,

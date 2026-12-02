@@ -67,7 +67,9 @@ jobs:
 
   release:
     name: Bump version and release
-    if: ${{ always() }}
+    # Release only when every binary was built, so that a failed or
+    # cancelled build never leaves a tag without a release.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -91,11 +93,17 @@ jobs:
           # release is tagged as such rather than as the next patch.
           tag="v${{ env.PACKAGE_VERSION }}"
           if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
-            echo "::error::Tag $tag already exists. Raise the Version in DESCRIPTION before merging into main."
-            exit 1
+            # A re-run of the same merge finds its own tag: use it again.
+            if [ "$(git rev-parse "$tag^{commit}")" = "$GITHUB_SHA" ]; then
+              echo "Tag $tag already points to this commit; using it."
+            else
+              echo "::error::Tag $tag already exists on another commit. Raise the Version in DESCRIPTION before merging into main."
+              exit 1
+            fi
+          else
+            git tag "$tag" "$GITHUB_SHA"
+            git push origin "$tag"
           fi
-          git tag "$tag" "$GITHUB_SHA"
-          git push origin "$tag"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Download binaries

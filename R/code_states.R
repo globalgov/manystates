@@ -10,12 +10,12 @@
 #'   country is mentioned in the text.
 #'   Currently, the function can identify `r nrow(code_states())` entities.
 #'   Updates, bug reports, and suggestions welcome.
-#'   
+#'
 #' @param text A vector of text to search for country names within.
 #' @param code Logical whether the function should return the three-letter
-#'   abbreviation (an extended version of ISO-3166 alpha-3), 
+#'   abbreviation (an extended version of ISO-3166 alpha-3),
 #'   or the name of the state.
-#'   For the complete list of entities and their search terms, 
+#'   For the complete list of entities and their search terms,
 #'   run the function without an argument (i.e. `code_states()`).
 #'   Updates and suggestions welcome.
 #' @param max_count Integer how many countries to search for in each element
@@ -44,20 +44,20 @@
 #' @importFrom purrr map_chr
 #' @export
 code_states <- function(text, code = TRUE, max_count = 1){
-  
+
   if(missing(text)) return(countryRegex)
-  
+
   text <- stringi::stri_trans_general(text, "latin-ascii")
-  
+
   purrr::map_chr(text, function(x) {
     out <- as.data.frame(countryRegex)[
-                      which(stringi::stri_detect_regex(x, 
+                      which(stringi::stri_detect_regex(x,
                                                        unlist(countryRegex[, 3]),
                                                  max_count = max_count,
                                                  opts_regex = list(case_insensitive = TRUE))),
                       ifelse(code, 1, 2)]
-    if(length(out)==0) NA_character_ else 
-      if(max_count > 1 && length(out)>1) 
+    if(length(out)==0) NA_character_ else
+      if(max_count > 1 && length(out)>1)
         paste0("{",paste(out, collapse = ","),"}") else out
   })
 }

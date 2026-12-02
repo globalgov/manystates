@@ -5,10 +5,13 @@
 - Updated `prchecks.yml` and `pushrelease.yml` to the `{manydata}` workflows
   - PRs into `main` also run lintr, spelling, revdep, and metadata checks
   - Releases are tagged with the `DESCRIPTION` version, with notes from NEWS
+  - The revdep check fails when a package cannot be downloaded or checked
+  - Releases run only after every build, and a rerun reuses its own tag
 - Removed `prcommands.yml`, as a comment trigger can run with a write token
 - Updated CONTRIBUTING with the rules specific to `{manystates}`
 - Renamed the dataset test files to `test-states_<dataset>.R`
 - Changed the preparation scripts to use the native pipe `|>`
+- Removed trailing spaces, tabs, and blank end lines from the R files
 
 ## Data
 

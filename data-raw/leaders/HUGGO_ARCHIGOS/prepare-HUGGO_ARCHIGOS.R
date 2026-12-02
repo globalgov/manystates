@@ -44,7 +44,7 @@ HUGGO_ARCHIGOS <- HUGGO_ARCHIGOS %>%
   dplyr::slice(c(5622, 2105, 2106, 2112:2117, 2133:2137, 2158:2162, 2163:2167))
 
 # make sure all vars are correctly coded as NA if necessary
-HUGGO_ARCHIGOS <- HUGGO_ARCHIGOS %>% 
+HUGGO_ARCHIGOS <- HUGGO_ARCHIGOS %>%
   dplyr::mutate(across(everything(),
                        ~stringr::str_replace_all(., "^NA$", NA_character_))) %>%
   mutate(Beg = messydates::as_messydate(Beg),
@@ -52,7 +52,7 @@ HUGGO_ARCHIGOS <- HUGGO_ARCHIGOS %>%
          BornDate = messydates::as_messydate(BornDate),
          DeathDate = messydates::as_messydate(DeathDate),
          YearBorn = messydates::as_messydate(YearBorn),
-         YearDied = messydates::as_messydate(YearDied)) %>% 
+         YearDied = messydates::as_messydate(YearDied)) %>%
   dplyr::distinct(.keep_all = TRUE)
 
 # manypkgs includes several functions that should help cleaning

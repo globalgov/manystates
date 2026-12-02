@@ -50,7 +50,7 @@ ISD <- tibble::as_tibble(ISD) |>
                 Longitude = dms_to_decimal(Longitude)) |>
   dplyr::mutate(stateID = code_states(StateName)) |>
   # standardizing Begin and End dates
-  manydata::transmutate(Begin = messydates::as_messydate(dplyr::coalesce(as.character(EStart), 
+  manydata::transmutate(Begin = messydates::as_messydate(dplyr::coalesce(as.character(EStart),
                                                                          as.character(Start)))) |>
   # Ambiguous dates (`*_Am == 1`) are tagged as uncertain for the whole date,
   # e.g. "1815?", and the last date of the data is left open, "2016-12-31..".
@@ -70,7 +70,7 @@ ISD <- tibble::as_tibble(ISD) |>
                          as.character(messydates::tag_after(End)),
                          as.character(End)))) |>
   # Dropping unnecessary columns
-  dplyr::relocate(stateID, StateName, Begin, End, StateNameAlt, 
+  dplyr::relocate(stateID, StateName, Begin, End, StateNameAlt,
                   Latitude, Longitude, StartType, EndType, cowID, cowNR) |>
   dplyr::select(-dplyr::matches("Destination")) |>
   # Arrange observations

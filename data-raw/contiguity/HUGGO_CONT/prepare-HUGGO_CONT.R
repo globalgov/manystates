@@ -53,12 +53,12 @@ HUGGO_CONT <- as_tibble(HUGGO_CONT) %>%
   dplyr::arrange(Begin, stateID1)
 
 # make sure all vars are correctly coded as NA if necessary
-HUGGO_CONT <- HUGGO_CONT %>% 
+HUGGO_CONT <- HUGGO_CONT %>%
   dplyr::mutate(across(everything(),
                        ~stringr::str_replace_all(., "^NA$", NA_character_))) %>%
   dplyr::mutate(Begin = messydates::as_messydate(Begin),
                 End = messydates::as_messydate(End),
-                ContiguityType = as.numeric(ContiguityType)) %>% 
+                ContiguityType = as.numeric(ContiguityType)) %>%
   dplyr::distinct(.keep_all = TRUE)
 
 # manypkgs includes several functions that should help cleaning

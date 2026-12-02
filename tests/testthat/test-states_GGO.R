@@ -48,8 +48,7 @@ test_that("labels are standardised", {
 test_that("state codes pick up all GGO stateIDs uniquely", {
   GGO_state_id <- code_states(states$GGO$StateName, max_count = 2)
   expect_equal(states$GGO$StateName[is.na(GGO_state_id)], character(0))
-  expect_equal(paste(states$GGO$StateName[grepl(",",GGO_state_id)], 
-                     GGO_state_id[grepl(",",GGO_state_id)]), 
+  expect_equal(paste(states$GGO$StateName[grepl(",",GGO_state_id)],
+                     GGO_state_id[grepl(",",GGO_state_id)]),
                character(0))
 })
-

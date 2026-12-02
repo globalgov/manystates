@@ -163,6 +163,7 @@ jobs:
           patt <- paste0("Missing or unexported object[^;]*", pkgname, "|",
                          pkgname, "[^;]*not exported|not exported by[^;]*", pkgname)
           broken <- character(0)
+          unchecked <- character(0)
           for (pkg in revdeps) {
             message("\n== ", pkg, " ==")
             # Install the revdep's dependencies. An already-installed dependency
@@ -180,7 +181,10 @@ jobs:
                 NULL
               }
             )
-            if (is.null(dl) || nrow(dl) == 0) next
+            if (is.null(dl) || nrow(dl) == 0) {
+              unchecked <- c(unchecked, pkg)
+              next
+            }
             out <- system2(
               rbin,
               c("CMD", "check", "--no-manual", "--no-build-vignettes",
@@ -190,10 +194,22 @@ jobs:
             )
             # Flatten the check output so the pattern can span its wrapped lines.
             log <- gsub("[[:space:]]+", " ", paste(out, collapse = " "))
+            status <- attr(out, "status")
+            # A failed install can stop the check before the dependency step,
+            # with the export error only in 00install.out: read the logs too.
+            logs <- file.path(paste0(pkg, ".Rcheck"),
+                              c("00install.out", "00check.log"))
+            logs <- logs[file.exists(logs)]
+            log <- paste(log, gsub("[[:space:]]+", " ", paste(
+              unlist(lapply(logs, readLines, warn = FALSE)), collapse = " ")))
             if (length(grep(patt, log, ignore.case = TRUE))) {
               broken <- c(broken, pkg)
               message("  BROKEN by this branch: references a renamed or removed ",
                       pkgname, " object.")
+            } else if (!is.null(status) && status != 0) {
+              unchecked <- c(unchecked, pkg)
+              message("  CHECK FAILED with status ", status, "; see ",
+                      paste(logs, collapse = " and "))
             } else {
               message("  OK: all ", pkgname, " objects resolve.")
             }
@@ -203,6 +219,11 @@ jobs:
                  paste(unique(broken), collapse = ", "),
                  ". A ", pkgname, " object they use has been renamed or removed; ",
                  "keep an alias or update the downstream package.")
+          }
+          if (length(unchecked)) {
+            stop("These reverse dependencies could not be checked: ",
+                 paste(unique(unchecked), collapse = ", "),
+                 ". See the messages above and their .Rcheck logs.")
           }
           message("\nAll reverse dependencies resolve every ", pkgname, " object they use.")
         shell: Rscript {0}

@@ -62,7 +62,7 @@ Polity5 <- Polity5 %>%
 # Stage three: Connecting data
 # Next run the following line to make Polity5 available
 # within the many package.
-manypkgs::export_data(Polity5, database = "regimes", 
+manypkgs::export_data(Polity5, database = "regimes",
                      URL = "http://www.systemicpeace.org/inscrdata.html")
 
 # This function also does two additional things.

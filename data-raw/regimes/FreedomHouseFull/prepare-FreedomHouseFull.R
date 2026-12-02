@@ -8,7 +8,7 @@
 # Note that the Freedom House data comprises of three distinct Excel files.
 # These have been imported as three separate datasets in the package.
 # Please see the FHaggregate dataset for aggregate scores from 2003 and
-# the FHstatus dataset for data on the Freedom House status of 
+# the FHstatus dataset for data on the Freedom House status of
 # countries and territories.
 
 # Freedom House 1: Edition 2013-2021 ----

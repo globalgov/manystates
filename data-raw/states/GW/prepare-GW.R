@@ -32,7 +32,7 @@ GW <- tibble::as_tibble(GW) |>
 # Like COW data, GW sets "old" states as beginning from 1816-01-01 by default.
 # This is an approximate and uncertain date,
 # since these states may have been established (much) earlier.
-# We can annotate the date to account for this uncertainty 
+# We can annotate the date to account for this uncertainty
 # using the `{messydates}` package,
 # which is designed to deal with date uncertainty.
 GW <- GW |>
