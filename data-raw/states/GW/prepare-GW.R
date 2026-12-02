@@ -16,6 +16,8 @@ GW <- tibble::as_tibble(GW) %>%
                         Begin = messydates::as_messydate(Start),
                         StateName = stringi::stri_trans_totitle(`Name of State`)) %>%
   dplyr::mutate(End = messydates::as_messydate(End),
+                # COW numbers are whole numbers; integer as in states$ISD
+                cowNR = as.integer(cowNR),
                 StateNameAlt = t(as.data.frame(stringi::stri_split_fixed(StateName, "(")))[,2],
                 StateNameAlt = stringi::stri_replace_all_regex(StateNameAlt, "\\)", ""),
                 StateNameAlt = stringi::stri_replace_all_regex(StateNameAlt, "/", ", "),

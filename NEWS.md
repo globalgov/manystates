@@ -19,6 +19,10 @@
   - The ISD script lost uncertain dates, and now uses `tag_uncertain()`
   - Both use the `tag_*()` functions in place of the deprecated names
 - Updated the GGO codebook to explain years before the common era
+- Changed shared `states` variables to one type, so `consolidate(states)` works
+  - `Latitude` and `Longitude` in `states$ISD` are decimal degrees, not text
+  - `cowNR` is integer in `states$ISD` (was double) and `states$GW` (was text)
+- Renamed `states$ISD$Region` to `ISD_Region`, as it holds a numeric ISD code
 
 # manystates 1.0.3
 
