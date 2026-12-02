@@ -3,14 +3,14 @@
 #'   It is a work-in-progress, so please let us know if you have any comments or suggestions.
 #' @format
 #' \describe{
-#' \item{ISD: }{A dataset with `r prettyNum(nrow(manystates::states$ISD), big.mark=",")` 
-#' observations and `r ncol(manystates::states$ISD)` variables: 
+#' \item{ISD: }{A dataset with `r prettyNum(nrow(manystates::states$ISD), big.mark=",")`
+#' observations and `r ncol(manystates::states$ISD)` variables:
 #' `r cli::pluralize("{names(manystates::states$ISD)}")`.}
-#' \item{HUGGO: }{A dataset with `r prettyNum(nrow(manystates::states$HUGGO), big.mark=",")` 
-#' observations and `r ncol(manystates::states$HUGGO)` variables: 
-#' `r cli::pluralize("{names(manystates::states$HUGGO)}")`.}
-#' \item{GW: }{A dataset with `r prettyNum(nrow(manystates::states$GW), big.mark=",")` 
-#' observations and `r ncol(manystates::states$GW)` variables: 
+#' \item{GGO: }{A dataset with `r prettyNum(nrow(manystates::states$GGO), big.mark=",")`
+#' observations and `r ncol(manystates::states$GGO)` variables:
+#' `r cli::pluralize("{names(manystates::states$GGO)}")`.}
+#' \item{GW: }{A dataset with `r prettyNum(nrow(manystates::states$GW), big.mark=",")`
+#' observations and `r ncol(manystates::states$GW)` variables:
 #' `r cli::pluralize("{names(manystates::states$GW)}")`.}
 #' }
 #' For more information and references to each of the datasets used,
@@ -18,8 +18,8 @@
 #' @source
 #'   `r call_citations(states, output = "help")`
 #' @section Mapping:
-#' 
-#' |  *GGO*  | *GW*  | *ISD* | 
+#'
+#' |  *GGO*  | *GW*  | *ISD* |
 #' |:---------------|:------|:------|
 #' | stateID  | | |
 #' | Begin | Start | Start |
@@ -27,7 +27,7 @@
 #' | StateName | Name of State | State.Name |
 #' | cowID | Cow ID | COW.ID |
 #' | cowNR | Cow NR. | COW.Nr |
-#' 
+#'
 #' @md
 #' @details
 #' ``` {r, echo = FALSE, warning = FALSE}
@@ -44,4 +44,3 @@ info_states <- tibble::tibble(Dataset = c("ISD", "GW", "GGO"),
                               URL = c("http://www.ryan-griffiths.com/data",
                                       "http://ksgleditsch.com/data-4.html",
                                       "https://panarchic.ch"))
-

@@ -17,6 +17,11 @@ test_that("missing observations are reported correctly", {
 #   expect_false(any(lubridate::is.POSIXlt(states[["ISD"]])))
 # })
 
+# Every state has a beginning date
+test_that("no Begin date is missing", {
+  expect_false(anyNA(states[["ISD"]]$Begin))
+})
+
 # Contains the required variables
 test_that("object has the correct variables", {
   pointblank::expect_col_exists(states[["ISD"]],
@@ -47,9 +52,9 @@ test_that("labels are standardised", {
 
 test_that("state codes pick up all ISD stateIDs uniquely", {
   isd_state_id <- code_states(states$ISD$StateName, max_count = 2)
-  # states$ISD[is.na(isd_state_id),1:4] %>% dplyr::arrange(stateID)
+  # states$ISD[is.na(isd_state_id),1:4] |> dplyr::arrange(stateID)
   expect_equal(states$ISD$StateName[is.na(isd_state_id)], character(0))
-  expect_equal(paste(states$ISD$StateName[grepl(",",isd_state_id)], 
-                     isd_state_id[grepl(",",isd_state_id)]), 
+  expect_equal(paste(states$ISD$StateName[grepl(",",isd_state_id)],
+                     isd_state_id[grepl(",",isd_state_id)]),
                character(0))
 })

@@ -12,25 +12,25 @@ HUGGO_CONT <- readr::read_csv("data-raw/contiguity/HUGGO_CONT/FAO and Region Mem
 # below (in stage three) passes all the tests.
 # We recommend that you avoid using one letter variable names to keep
 # away from issues with ambiguous names down the road.
-HUGGO_CONT <- as_tibble(HUGGO_CONT) %>%
-  dplyr::filter(ID != "ISO3") %>%
+HUGGO_CONT <- as_tibble(HUGGO_CONT) |>
+  dplyr::filter(ID != "ISO3") |>
   # filtering removes the rows that contain repetitions of variable names only
-  dplyr::rename(stateID = ID, url = URL) %>%
+  dplyr::rename(stateID = ID, url = URL) |>
   manydata::transmutate(StateName1 = manypkgs::standardise_titles(LISTNAME_EN),
                         Contiguity = HAS_BORDER_WITH,
                         Begin = messydates::as_messydate(VALID_SINCE),
-                        End = messydates::as_messydate(VALID_UNTIL)) %>%
+                        End = messydates::as_messydate(VALID_UNTIL)) |>
   dplyr::mutate(StateName1 = manypkgs::code_states(StateName1, activity = F,
                                                   replace = "names"),
                 StateName1 = ifelse(stateID == "CIV", "Cote d'Ivoire",
                                    StateName1),
                 StateName1 = ifelse(stringr::str_detect(StateName1, "Korea - "),
                                     "Democratic People's Republic of Korea",
-                                    StateName1)) %>%
+                                    StateName1)) |>
   tidyr::separate_wider_delim(Contiguity, delim = ",",
-                              names_sep = "_", too_few = "align_start") %>%
+                              names_sep = "_", too_few = "align_start") |>
   tidyr::pivot_longer(c("Contiguity_1":"Contiguity_14"),
-                      values_to = "StateName", values_drop_na = TRUE) %>%
+                      values_to = "StateName", values_drop_na = TRUE) |>
   dplyr::mutate(StateName = stringr::str_remove_all(StateName, "_the"),
                 StateName = stringr::str_replace_all(StateName, "_", " "),
                 StateName2 = manypkgs::code_states(StateName, activity = F,
@@ -47,18 +47,18 @@ HUGGO_CONT <- as_tibble(HUGGO_CONT) %>%
                 stateID1 = ifelse(is.na(stateID1), stateID, stateID1),
                 stateID1 = ifelse(stateID1 == "KOR - PRK", "PRK", stateID1),
                 # coding standardised with COW_CONT: 1 = shared border
-                ContiguityType = 1) %>%
+                ContiguityType = 1) |>
   dplyr::select(stateID1, stateID2, Begin, End, StateName1, StateName2,
-                ContiguityType, url) %>%
+                ContiguityType, url) |>
   dplyr::arrange(Begin, stateID1)
 
 # make sure all vars are correctly coded as NA if necessary
-HUGGO_CONT <- HUGGO_CONT %>% 
+HUGGO_CONT <- HUGGO_CONT |>
   dplyr::mutate(across(everything(),
-                       ~stringr::str_replace_all(., "^NA$", NA_character_))) %>%
+                       ~stringr::str_replace_all(., "^NA$", NA_character_))) |>
   dplyr::mutate(Begin = messydates::as_messydate(Begin),
                 End = messydates::as_messydate(End),
-                ContiguityType = as.numeric(ContiguityType)) %>% 
+                ContiguityType = as.numeric(ContiguityType)) |>
   dplyr::distinct(.keep_all = TRUE)
 
 # manypkgs includes several functions that should help cleaning

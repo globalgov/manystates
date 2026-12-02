@@ -23,22 +23,22 @@ FreedomHouseAggregate.2 <- readxl::read_excel("data-raw/regimes/FreedomHouseAggr
 # away from issues with ambiguous names down the road.
 FreedomHouseAggregate.1 <- FreedomHouseAggregate.1[, 1:19]
 FreedomHouseAggregate.1 <- dplyr::rename(FreedomHouseAggregate.1,
-                                         StateName = `Country/Territory`) %>%
-  manydata::transmutate(Territory = ifelse(`C/T?` == "t", 1, 0)) %>%
+                                         StateName = `Country/Territory`) |>
+  manydata::transmutate(Territory = ifelse(`C/T?` == "t", 1, 0)) |>
   dplyr::mutate(
     stateID = manypkgs::code_states(StateName, abbrev = TRUE),
     Year = as.character(Edition - 1),
     Edition = as.character(Edition),
     ID = paste0(stateID, "-", Year)
-  ) %>%
-  dplyr::rename(`PR rating` = `PR Rating`, `CL rating` = `CL Rating`) %>%
+  ) |>
+  dplyr::rename(`PR rating` = `PR Rating`, `CL rating` = `CL Rating`) |>
   dplyr::relocate(ID, stateID, Year, StateName)
 
 FreedomHouseAggregate.2 <- dplyr::rename(FreedomHouseAggregate.2,
-                                         StateName = `Country/Territory`) %>%
-  manydata::transmutate(Territory = ifelse(`C/T?` == "t", 1, 0)) %>%
-  dplyr::mutate(stateID = manypkgs::code_states(StateName, abbrev = TRUE)) %>%
-  tidyr::pivot_longer(cols = !c(Territory, stateID, StateName)) %>%
+                                         StateName = `Country/Territory`) |>
+  manydata::transmutate(Territory = ifelse(`C/T?` == "t", 1, 0)) |>
+  dplyr::mutate(stateID = manypkgs::code_states(StateName, abbrev = TRUE)) |>
+  tidyr::pivot_longer(cols = !c(Territory, stateID, StateName)) |>
   dplyr::mutate(
     Year = ifelse(grepl("03", name), "2002",
                   ifelse(grepl("04", name), "2003",
@@ -51,11 +51,11 @@ FreedomHouseAggregate.2 <- dplyr::rename(FreedomHouseAggregate.2,
                     )
     ),
     ID = paste0(stateID, "-", Year)
-  ) %>%
-  dplyr::select(ID, stateID, Year, StateName, Rating, Territory, value) %>%
+  ) |>
+  dplyr::select(ID, stateID, Year, StateName, Rating, Territory, value) |>
   tidyr::pivot_wider(names_from = Rating, values_from = value)
 
-FreedomHouseAggregate <- dplyr::bind_rows(FreedomHouseAggregate.1, FreedomHouseAggregate.2) %>%
+FreedomHouseAggregate <- dplyr::bind_rows(FreedomHouseAggregate.1, FreedomHouseAggregate.2) |>
   dplyr::mutate(
     Year = messydates::as_messydate(as.character(Year)),
     Edition = messydates::as_messydate(as.character(Edition))

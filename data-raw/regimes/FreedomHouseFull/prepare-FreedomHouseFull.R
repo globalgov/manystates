@@ -8,7 +8,7 @@
 # Note that the Freedom House data comprises of three distinct Excel files.
 # These have been imported as three separate datasets in the package.
 # Please see the FHaggregate dataset for aggregate scores from 2003 and
-# the FHstatus dataset for data on the Freedom House status of 
+# the FHstatus dataset for data on the Freedom House status of
 # countries and territories.
 
 # Freedom House 1: Edition 2013-2021 ----
@@ -19,15 +19,15 @@ FreedomHouseFull <- readxl::read_excel("data-raw/regimes/FreedomHouseFull/All_da
                                        na = c("-", "N/A"))
 
 # Stage two: Correcting data
-FreedomHouseFull <- dplyr::rename(FreedomHouseFull, StateName = `Country/Territory`) %>%
-  manydata::transmutate(Territory = ifelse(`C/T` == "t", 1, 0)) %>%
+FreedomHouseFull <- dplyr::rename(FreedomHouseFull, StateName = `Country/Territory`) |>
+  manydata::transmutate(Territory = ifelse(`C/T` == "t", 1, 0)) |>
   dplyr::mutate(
     stateID = manypkgs::code_states(StateName, abbrev = TRUE),
     Year = messydates::as_messydate(as.character(Edition - 1)),
     #Year in which the data was collected is one year prior to the edition year
     Edition = messydates::as_messydate(as.character(Edition)),
     ID = paste0(stateID, "-", as.character(Year))
-  ) %>%
+  ) |>
   dplyr::relocate(ID, stateID, Year, StateName)
 
 # manypkgs includes several functions that should help cleaning

@@ -12,18 +12,18 @@ RATRULES <- readr::read_csv("data-raw/states/RATRULES/BSrat.csv")
 # below (in stage three) passes all the tests.
 # We recommend that you avoid using one letter variable names to keep
 # away from issues with ambiguous names down the road.
-RATRULES <- as_tibble(RATRULES) %>%
-  dplyr::rename(stateID = StatID, RatProcedure = Rat) %>%
+RATRULES <- as_tibble(RATRULES) |>
+  dplyr::rename(stateID = StatID, RatProcedure = Rat) |>
   dplyr::mutate(StateName = countrycode::countrycode(stateID,
                                                  origin = "iso3c",
-                                                 destination = "country.name")) %>%
+                                                 destination = "country.name")) |>
   dplyr::mutate(StateName = manypkgs::standardize_titles(Label),
                 RatProcedure = formatC(RatProcedure,
-                                       digits = 1, format = "f")) %>%
+                                       digits = 1, format = "f")) |>
   dplyr::select(stateID, StateName, RatProcedure)
 
 # ensure NAs are coded correctly
-RATRULES <- RATRULES %>%
+RATRULES <- RATRULES |>
   dplyr::mutate(across(everything(),
                        ~stringr::str_replace_all(.,
                                                  "^NA$", NA_character_)))

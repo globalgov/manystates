@@ -1,3 +1,53 @@
+# manystates 1.1.0
+
+## Package
+
+- Updated `prchecks.yml` and `pushrelease.yml` to the `{manydata}` workflows
+  - PRs into `main` also run lintr, spelling, revdep, and metadata checks
+  - Releases are tagged with the `DESCRIPTION` version, with notes from NEWS
+  - The revdep check fails when a package cannot be downloaded or checked
+  - Releases run only after every build, and a rerun reuses its own tag
+- Removed `prcommands.yml`, as a comment trigger can run with a write token
+- Updated CONTRIBUTING with the rules specific to `{manystates}`
+- Renamed the dataset test files to `test-states_<dataset>.R`
+- Changed the preparation scripts to use the native pipe `|>`
+- Removed trailing spaces, tabs, and blank end lines from the R files
+
+## Data
+
+- Fixed the `states` help page, which described `HUGGO` in place of `GGO`
+- Changed `states` to be saved with `{messydates}` 1.2.0
+  - `Begin` and `End` are now of class `c("mdate", "vctrs_vctr")`
+  - `states$GGO` Italy begins `-0752`, not `-0753`, in ISO 8601 numbering
+  - `states$ISD` uncertain years print as, e.g., `?0800`, not `0800?`
+- Fixed the ISD and GW preparation scripts for `{messydates}` 1.2.0
+  - The ISD script lost uncertain dates, and now uses `tag_uncertain()`
+  - Both use the `tag_*()` functions in place of the deprecated names
+- Updated the GGO codebook to explain years before the common era
+- Changed shared `states` variables to one type, so `consolidate(states)` works
+  - `Latitude` and `Longitude` in `states$ISD` are decimal degrees, not text
+  - `cowNR` is integer in `states$ISD` (was double) and `states$GW` (was text)
+- Renamed `states$ISD$Region` to `ISD_Region`, as it holds a numeric ISD code
+- Fixed the 217 `states$ISD` rows that had no `Begin` date
+  - The ISD script lost `Begin` where `EStart_Am` was missing
+  - `Begin` is uncertain only where the date that it uses is ambiguous
+- Fixed `states$GGO` capital coordinates in 44 rows of 35 states
+  - 24 pointed at a place of the same name elsewhere, e.g. Monaco at Munich
+  - 20 pointed at a country centre, e.g. the Dominican Republic
+- Fixed `states$GGO` capital names
+  - St. Vincent and the Grenadines is Kingstown, not Saint-Pierre
+  - Kosovo is Pristina, not Kosovo
+  - Texas (1836) is Columbia, not Colombia
+  - Zululand (1829) is uMgungundlovu, with emaKhosini as `CapitalAlt`
+- Fixed the Benin Empire and Dahomey in `states$ISD`, which were coded `BEN`
+  - The Benin Empire is `BNE` and begins `~1180..1201`, not `?1473`
+  - Dahomey is `DAH`, and is renamed the Kingdom of Dahomey
+
+## Functions
+
+- Fixed `code_states()` to code the Benin Empire as `BNE` and Dahomey as `DAH`
+  - "Dahomey" alone is still `BEN`, the name of Benin from 1960 to 1975
+
 # manystates 1.0.3
 
 ## Package

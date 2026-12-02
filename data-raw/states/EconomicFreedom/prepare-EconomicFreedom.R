@@ -19,7 +19,7 @@ EconomicFreedom <- readxl::read_excel(path = path,
 # below (in stage three) passes all the tests.
 
 # Economic Freedom Dataset: ----
-EconomicFreedom <- dplyr::as_tibble(EconomicFreedom) %>%
+EconomicFreedom <- dplyr::as_tibble(EconomicFreedom) |>
   dplyr::rename(`1A_data` = data...9,
                 `1B_data` = data...11,
                 `1C_data` = data...13,
@@ -30,28 +30,28 @@ EconomicFreedom <- dplyr::as_tibble(EconomicFreedom) %>%
                 `3C_data` = data...36,
                 `4Ai_data` = data...40,
                 `4Aii_data` = data...42,
-                `4Aiii_data` = data...44) %>%
+                `4Aiii_data` = data...44) |>
   dplyr::mutate(cowID =
                   countrycode::countrycode(ISO_Code_3, "iso3c", "cowc",
                                            custom_match =
                                              c("HKG" = "HKG",
                                                "SRB" = "YUG")),
-                Year = messydates::as_messydate(as.character(Year))) %>%
-  dplyr::arrange(cowID, Year) %>%
-  dplyr::relocate(cowID, Year) %>%
+                Year = messydates::as_messydate(as.character(Year))) |>
+  dplyr::arrange(cowID, Year) |>
+  dplyr::relocate(cowID, Year) |>
   dplyr::select(-c(ISO_Code_2, ISO_Code_3)) # obtainable from COW codes
 
-EconomicFreedom <- EconomicFreedom %>% dplyr::rename(StateName = Countries)
+EconomicFreedom <- EconomicFreedom |> dplyr::rename(StateName = Countries)
 
 # ensure NAs are coded correctly
-EconomicFreedom <- EconomicFreedom %>%
+EconomicFreedom <- EconomicFreedom |>
   dplyr::mutate(across(everything(),
                        ~stringr::str_replace_all(.,
-                                                 "^NA$", NA_character_))) %>%
+                                                 "^NA$", NA_character_))) |>
   dplyr::mutate(Year = messydates::as_messydate(Year))
 
 # Add stateID
-EconomicFreedom <- EconomicFreedom %>%
+EconomicFreedom <- EconomicFreedom |>
   dplyr::mutate(stateID = manypkgs::code_states(StateName, activity = F,
                                                 replace = "ID"),
                 stateID = ifelse(is.na(stateID), cowID, stateID))

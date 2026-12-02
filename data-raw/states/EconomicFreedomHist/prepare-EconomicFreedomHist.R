@@ -12,18 +12,18 @@ EconomicFreedomHist <- readxl::read_excel(path, sheet = 3)
 # formats of the 'EconomicFreedomHist' object until the object created
 # below (in stage three) passes all the tests.
 # Historical Economic Freedom Dataset: ----
-EconomicFreedomHist <- dplyr::as_tibble(EconomicFreedomHist) %>%
+EconomicFreedomHist <- dplyr::as_tibble(EconomicFreedomHist) |>
   dplyr::mutate(Year = messydates::as_messydate(as.character(Year)),
-                stateID = manypkgs::code_states(Country, abbrev = TRUE)) %>%
-  manydata::transmutate(StateName = Country) %>%
-  dplyr::arrange(stateID, Year) %>%
+                stateID = manypkgs::code_states(Country, abbrev = TRUE)) |>
+  manydata::transmutate(StateName = Country) |>
+  dplyr::arrange(stateID, Year) |>
   dplyr::relocate(stateID, Year)
 
 # ensure NAs are coded correctly
-EconomicFreedomHist <- EconomicFreedomHist %>%
+EconomicFreedomHist <- EconomicFreedomHist |>
   dplyr::mutate(across(everything(),
                        ~stringr::str_replace_all(.,
-                                                 "^NA$", NA_character_))) %>%
+                                                 "^NA$", NA_character_))) |>
   dplyr::mutate(Year = messydates::as_messydate(Year))
 
 # manypkgs includes several functions that should help cleaning

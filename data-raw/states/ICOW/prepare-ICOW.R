@@ -14,7 +14,7 @@ cust_match <- c("260" = "GFR",
                 "730" = "KOR",
                 "89" = "UPC")
 
-ICOW <- dplyr::as_tibble(ICOW) %>%
+ICOW <- dplyr::as_tibble(ICOW) |>
   # convert -9 values to NA
   dplyr::mutate(ColRuler = na_if(ColRuler, -9),
                 IndFrom = na_if(IndFrom, -9),
@@ -24,7 +24,7 @@ ICOW <- dplyr::as_tibble(ICOW) %>%
                 Into = na_if(Into, -9),
                 IntoDate = na_if(IntoDate, -9),
                 GWsys = na_if(GWsys, -9),
-                Notes = na_if(Notes, "-9")) %>%
+                Notes = na_if(Notes, "-9")) |>
   # convert COW number codes to COW three-letter codes
   dplyr::mutate(cowID = countrycode::countrycode(State,
                                                   "cown", #COWN 89??
@@ -45,7 +45,7 @@ ICOW <- dplyr::as_tibble(ICOW) %>%
                 Into = countrycode::countrycode(Into,
                                                 "cown",
                                                 "cowc",
-                                                custom_match = cust_match)) %>%
+                                                custom_match = cust_match)) |>
   # Preprocess strings for {messydates}
   dplyr::mutate(Begin = ifelse(nchar(as.character(IndDate)) == 6,
                                  paste0(substr(as.character(IndDate), 1, 4),
@@ -138,20 +138,20 @@ ICOW <- dplyr::as_tibble(ICOW) %>%
                                                      "-",
                                                      substr(as.character(GWsys),
                                                             4, 5)),
-                                              GWsys)))) %>%
+                                              GWsys)))) |>
   dplyr::mutate(Begin = messydates::as_messydate(Begin),
                 SecDate = messydates::as_messydate(SecDate),
                 IntoDate = messydates::as_messydate(IntoDate),
                 COWsys = messydates::as_messydate(COWsys),
-                GWsys = messydates::as_messydate(GWsys)) %>%
-  manydata::transmutate(StateName = manypkgs::standardise_titles(Name)) %>%
+                GWsys = messydates::as_messydate(GWsys)) |>
+  manydata::transmutate(StateName = manypkgs::standardise_titles(Name)) |>
   dplyr::select(-State)
 
 # ensure NAs are coded correctly
-ICOW <- ICOW %>%
+ICOW <- ICOW |>
   dplyr::mutate(across(everything(),
                        ~stringr::str_replace_all(.,
-                                                 "^NA$", NA_character_))) %>%
+                                                 "^NA$", NA_character_))) |>
   dplyr::mutate(Begin = messydates::as_messydate(Begin),
                 SecDate = messydates::as_messydate(SecDate),
                 IntoDate = messydates::as_messydate(IntoDate),
@@ -159,15 +159,15 @@ ICOW <- ICOW %>%
                 GWsys = messydates::as_messydate(GWsys))
 
 # Add stateID
-ICOW <- ICOW %>%
+ICOW <- ICOW |>
   dplyr::mutate(stateID = manypkgs::code_states(StateName, activity = F,
                                                 replace = "ID"),
                 stateID = ifelse(is.na(stateID), cowID, stateID))
 
 # Reorder columns
-ICOW <- ICOW %>%
-  dplyr::select(-IndDate) %>%
-  dplyr::relocate(stateID, StateName, Begin) %>%
+ICOW <- ICOW |>
+  dplyr::select(-IndDate) |>
+  dplyr::relocate(stateID, StateName, Begin) |>
   dplyr::arrange(stateID)
 
 # manypkgs includes several functions that should help cleaning

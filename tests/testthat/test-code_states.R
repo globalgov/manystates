@@ -32,3 +32,10 @@ test_that("state codes don't use reserved codes", {
   expect_false(any(code_states()$stateID %in% paste0("X",LETTERS,LETTERS)))
   expect_false(any(code_states()$stateID %in% paste0("ZZ",LETTERS)))
 })
+
+test_that("Benin, the Benin Empire, and Dahomey are coded apart", {
+  expect_equal(code_states(c("Benin", "Republic of Dahomey", "Dahomey",
+                             "Benin Empire", "Kingdom of Benin",
+                             "Kingdom of Dahomey", "The Fon Kingdom")),
+               c("BEN", "BEN", "BEN", "BNE", "BNE", "DAH", "DAH"))
+})
