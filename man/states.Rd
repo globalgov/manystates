@@ -8,10 +8,10 @@
 \describe{
 \item{ISD: }{A dataset with 499
 observations and 36 variables:
-stateID, StateName, Begin, End, StateNameAlt, Latitude, Longitude, StartType, EndType, cowID, cowNR, ISD_Category, Region, Start_Am, EStart_Am, Declare, DecDate, Population, ..., VioEnd, and VioEnd_Am.}
-\item{HUGGO: }{A dataset with
-observations and  variables:
-.}
+stateID, StateName, Begin, End, StateNameAlt, Latitude, Longitude, StartType, EndType, cowID, cowNR, ISD_Category, ISD_Region, Start_Am, EStart_Am, Declare, DecDate, Population, ..., VioEnd, and VioEnd_Am.}
+\item{GGO: }{A dataset with 409
+observations and 13 variables:
+stateID, StateName, Capital, Begin, End, Latitude, Longitude, Region, StateNameAlt, CapitalAlt, Coder, Comments, and Source.}
 \item{GW: }{A dataset with 216
 observations and 7 variables:
 stateID, StateName, Begin, End, StateNameAlt, cowID, and cowNR.}
@@ -43,14 +43,14 @@ It is a work-in-progress, so please let us know if you have any comments or sugg
 #> |Begin         |mdate    |    282|        217|     43.49|
 #> |End           |mdate    |    499|          0|         0|
 #> |StateNameAlt  |character|    210|        289|     57.92|
-#> |Latitude      |character|    343|        156|     31.26|
-#> |Longitude     |character|    343|        156|     31.26|
+#> |Latitude      |numeric  |    343|        156|     31.26|
+#> |Longitude     |numeric  |    343|        156|     31.26|
 #> |StartType     |numeric  |    337|        162|     32.46|
 #> |EndType       |numeric  |    296|        203|     40.68|
 #> |cowID         |character|    499|          0|         0|
-#> |cowNR         |numeric  |    499|          0|         0|
+#> |cowNR         |integer  |    499|          0|         0|
 #> |ISD_Category  |numeric  |    497|          2|       0.4|
-#> |Region        |numeric  |    499|          0|         0|
+#> |ISD_Region    |numeric  |    499|          0|         0|
 #> |Start_Am      |numeric  |    499|          0|         0|
 #> |EStart_Am     |numeric  |    232|        267|     53.51|
 #> |Declare       |numeric  |    315|        184|     36.87|
@@ -87,7 +87,7 @@ It is a work-in-progress, so please let us know if you have any comments or sugg
 #> |End         |mdate    |    216|          0|         0|
 #> |StateNameAlt|character|     18|        198|     91.67|
 #> |cowID       |character|    216|          0|         0|
-#> |cowNR       |character|    216|          0|         0|
+#> |cowNR       |integer  |    216|          0|         0|
 #> -------------------------------------------------------
 #> 
 #> 
@@ -104,7 +104,7 @@ It is a work-in-progress, so please let us know if you have any comments or sugg
 #> |Longitude   |numeric  |    409|          0|         0|
 #> |Region      |character|    409|          0|         0|
 #> |StateNameAlt|character|     61|        348|     85.09|
-#> |CapitalAlt  |character|      7|        402|     98.29|
+#> |CapitalAlt  |character|      8|        401|     98.04|
 #> |Coder       |character|    409|          0|         0|
 #> |Comments    |character|     72|        337|      82.4|
 #> |Source      |character|    136|        273|     66.75|

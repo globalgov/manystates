@@ -8,9 +8,11 @@
 - Removed `prcommands.yml`, as a comment trigger can run with a write token
 - Updated CONTRIBUTING with the rules specific to `{manystates}`
 - Renamed the dataset test files to `test-states_<dataset>.R`
+- Changed the preparation scripts to use the native pipe `|>`
 
 ## Data
 
+- Fixed the `states` help page, which described `HUGGO` in place of `GGO`
 - Changed `states` to be saved with `{messydates}` 1.2.0
   - `Begin` and `End` are now of class `c("mdate", "vctrs_vctr")`
   - `states$GGO` Italy begins `-0752`, not `-0753`, in ISO 8601 numbering

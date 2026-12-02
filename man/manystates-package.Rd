@@ -19,6 +19,11 @@ Useful links:
 \author{
 \strong{Maintainer}: James Hollway \email{james.hollway@graduateinstitute.ch} (\href{https://orcid.org/0000-0002-8361-9647}{ORCID}) (IHEID) [contributor]
 
+Authors:
+\itemize{
+  \item James Hollway \email{james.hollway@graduateinstitute.ch} (\href{https://orcid.org/0000-0002-8361-9647}{ORCID}) (IHEID) [contributor]
+}
+
 Other contributors:
 \itemize{
   \item Bernhard Bieri (\href{https://orcid.org/0000-0001-5943-9059}{ORCID}) (IHEID) [contributor]

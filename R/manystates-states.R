@@ -6,9 +6,9 @@
 #' \item{ISD: }{A dataset with `r prettyNum(nrow(manystates::states$ISD), big.mark=",")` 
 #' observations and `r ncol(manystates::states$ISD)` variables: 
 #' `r cli::pluralize("{names(manystates::states$ISD)}")`.}
-#' \item{HUGGO: }{A dataset with `r prettyNum(nrow(manystates::states$HUGGO), big.mark=",")` 
-#' observations and `r ncol(manystates::states$HUGGO)` variables: 
-#' `r cli::pluralize("{names(manystates::states$HUGGO)}")`.}
+#' \item{GGO: }{A dataset with `r prettyNum(nrow(manystates::states$GGO), big.mark=",")` 
+#' observations and `r ncol(manystates::states$GGO)` variables: 
+#' `r cli::pluralize("{names(manystates::states$GGO)}")`.}
 #' \item{GW: }{A dataset with `r prettyNum(nrow(manystates::states$GW), big.mark=",")` 
 #' observations and `r ncol(manystates::states$GW)` variables: 
 #' `r cli::pluralize("{names(manystates::states$GW)}")`.}

@@ -31,27 +31,27 @@ dms_to_decimal <- function(x) {
 # In this stage you will want to correct the variable names and
 # formats of the 'ISD' object until the object created
 # below (in stage three) passes all the tests.
-ISD <- tibble::as_tibble(ISD) %>%
+ISD <- tibble::as_tibble(ISD) |>
   # standardizing State Name
-  dplyr::mutate(StateName = stringi::stri_trans_totitle(as.character(StateName))) %>%
-  manydata::transmutate(StateNameAlt = stringi::stri_trans_totitle(as.character(OtherName))) %>%
+  dplyr::mutate(StateName = stringi::stri_trans_totitle(as.character(StateName))) |>
+  manydata::transmutate(StateNameAlt = stringi::stri_trans_totitle(as.character(OtherName))) |>
   # standardizing ID vars
-  dplyr::rename(cowNR = COWNum, cowID = COWID) %>%
+  dplyr::rename(cowNR = COWNum, cowID = COWID) |>
   # ISD gives a numeric region code, not a region name as states$GGO does,
   # so it keeps its own name, like ISD_Category
-  dplyr::rename(ISD_Region = Region) %>%
+  dplyr::rename(ISD_Region = Region) |>
   # COW numbers are whole numbers; integer as in states$GW
-  dplyr::mutate(cowNR = as.integer(cowNR)) %>%
+  dplyr::mutate(cowNR = as.integer(cowNR)) |>
   # standardizing coordinates
   # ISD gives degrees, minutes, and seconds as text, e.g. "48 51 24 N".
   # These are converted to decimal degrees, with north and east positive,
   # to match states$GGO.
   dplyr::mutate(Latitude = dms_to_decimal(Latitude),
-                Longitude = dms_to_decimal(Longitude)) %>%
-  dplyr::mutate(stateID = code_states(StateName)) %>%
+                Longitude = dms_to_decimal(Longitude)) |>
+  dplyr::mutate(stateID = code_states(StateName)) |>
   # standardizing Begin and End dates
   manydata::transmutate(Begin = messydates::as_messydate(dplyr::coalesce(as.character(EStart), 
-                                                                         as.character(Start)))) %>%
+                                                                         as.character(Start)))) |>
   # Ambiguous dates (`*_Am == 1`) are tagged as uncertain for the whole date,
   # e.g. "1815?", and the last date of the data is left open, "2016-12-31..".
   # `ifelse()` works on character vectors here, since it drops the mdate class.
@@ -68,11 +68,11 @@ ISD <- tibble::as_tibble(ISD) %>%
                 End = messydates::as_messydate(
                   ifelse(as.character(End) == "2016-12-31",
                          as.character(messydates::tag_after(End)),
-                         as.character(End)))) %>%
+                         as.character(End)))) |>
   # Dropping unnecessary columns
   dplyr::relocate(stateID, StateName, Begin, End, StateNameAlt, 
-                  Latitude, Longitude, StartType, EndType, cowID, cowNR) %>%
-  dplyr::select(-dplyr::matches("Destination")) %>%
+                  Latitude, Longitude, StartType, EndType, cowID, cowNR) |>
+  dplyr::select(-dplyr::matches("Destination")) |>
   # Arrange observations
   dplyr::arrange(Begin, stateID)
 
