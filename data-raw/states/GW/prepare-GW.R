@@ -35,10 +35,10 @@ GW <- tibble::as_tibble(GW) %>%
 # which is designed to deal with date uncertainty.
 GW <- GW %>%
   dplyr::mutate(Begin = messydates::as_messydate(ifelse(Begin <= "1816-01-01",
-                                                        messydates::on_or_before(Begin),
+                                                        messydates::tag_before(Begin),
                                                         Begin)),
                 End = messydates::as_messydate(ifelse(End >= "2017-12-31",
-                                                      messydates::on_or_after(End),
+                                                      messydates::tag_after(End),
                                                       End))) %>%
   dplyr::arrange(Begin, stateID)
 

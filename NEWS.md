@@ -9,6 +9,17 @@
 - Updated CONTRIBUTING with the rules specific to `{manystates}`
 - Renamed the dataset test files to `test-states_<dataset>.R`
 
+## Data
+
+- Changed `states` to be saved with `{messydates}` 1.2.0
+  - `Begin` and `End` are now of class `c("mdate", "vctrs_vctr")`
+  - `states$GGO` Italy begins `-0752`, not `-0753`, in ISO 8601 numbering
+  - `states$ISD` uncertain years print as, e.g., `?0800`, not `0800?`
+- Fixed the ISD and GW preparation scripts for `{messydates}` 1.2.0
+  - The ISD script lost uncertain dates, and now uses `tag_uncertain()`
+  - Both use the `tag_*()` functions in place of the deprecated names
+- Updated the GGO codebook to explain years before the common era
+
 # manystates 1.0.3
 
 ## Package

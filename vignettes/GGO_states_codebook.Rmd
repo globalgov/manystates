@@ -86,6 +86,13 @@ This implements ISO’s extended date/time format.
 As such, some dates are only entered as a year or are annotated with a question mark if the source is uncertain. 
 For more details see `{messydates}`.
 
+Years before the common era use ISO 8601 year numbering,
+in which year `0000` is 1 BCE, `-0001` is 2 BCE, and so on.
+A year _n_ BCE is therefore coded as _-(n - 1)_.
+For example, Italy's begin date of 753 BCE (the traditional founding of Rome)
+is coded `-0752`.
+Before version 1.1.0, this date was coded `-0753`.
+
 States that are currently independent have an end date `9999-12-31`. 
 This distinguishes them from missing data, which is always coded `NA`.
 

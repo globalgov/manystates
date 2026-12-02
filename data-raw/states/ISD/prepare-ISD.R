@@ -23,16 +23,23 @@ ISD <- tibble::as_tibble(ISD) %>%
   # standardizing Begin and End dates
   manydata::transmutate(Begin = messydates::as_messydate(dplyr::coalesce(as.character(EStart), 
                                                                          as.character(Start)))) %>%
-  dplyr::mutate(Begin = ifelse(EStart_Am == 1|Start_Am == 1,
-                               messydates::as_uncertain(Begin), Begin),
+  # Ambiguous dates (`*_Am == 1`) are tagged as uncertain for the whole date,
+  # e.g. "1815?", and the last date of the data is left open, "2016-12-31..".
+  # `ifelse()` works on character vectors here, since it drops the mdate class.
+  dplyr::mutate(Begin = messydates::as_messydate(
+                  ifelse(EStart_Am == 1 | Start_Am == 1,
+                         as.character(messydates::tag_uncertain(Begin, component = "date")),
+                         as.character(Begin))),
                 End = messydates::as_messydate(End),
-                End = ifelse(End_Am == 1, messydates::as_uncertain(End), End),
-                Begin = messydates::as_messydate(Begin),
+                End = messydates::as_messydate(
+                  ifelse(End_Am == 1,
+                         as.character(messydates::tag_uncertain(End, component = "date")),
+                         as.character(End))),
                 StateName = stringi::stri_replace_all_regex(StateName, "/", ", "),
-                End = messydates::as_messydate(End),
-                End = messydates::as_messydate(ifelse(End == "2016-12-31",
-                                                messydates::on_or_after(End),
-                                                End))) %>%
+                End = messydates::as_messydate(
+                  ifelse(as.character(End) == "2016-12-31",
+                         as.character(messydates::tag_after(End)),
+                         as.character(End)))) %>%
   # Dropping unnecessary columns
   dplyr::relocate(stateID, StateName, Begin, End, StateNameAlt, 
                   Latitude, Longitude, StartType, EndType, cowID, cowNR) %>%
